@@ -53,6 +53,7 @@ Stop wasting time running slow scripts or manually compiling PC specs into sprea
 ### Terms & Disclaimer
 - **License**: Hub and Standard scanner are free; Pro features are provided with a paid license. Secondary distribution is prohibited. See the [official page](https://chililikobo.github.io/en/ohnuki-san-hub.html) for details.
 - **Data Privacy**: Collected inventory data is never transmitted externally. External communication occurs only with the Gumroad API during Pro license activation/verification (`OhnukiSan.exe` performs zero external communication).
+- **Windows Location Access Log**: `OhnukiSan.exe` never collects or transmits physical location data (GPS coordinates, addresses, etc.). However, due to Windows 11 (version 24H2 and later) privacy specifications, calling Windows standard Wi-Fi APIs (`wlanapi.dll`) to check the active Wi-Fi connection status, signal quality, frequency band, and channel is classified by Windows as location access, so `OhnukiSan` may appear in **Settings > Privacy & security > Location**. Even if Location services are turned OFF, scanning completes safely without errors (saved Wi-Fi profiles are still collected; only active wireless link details are omitted).
 - **Warranty**: Provided "As-Is". The author assumes no responsibility for any damages resulting from the use of this software.
 
 ### Credits (External Libraries)
@@ -108,6 +109,7 @@ Ohnuki-san Hub（大抜さん Hub）は、スタンドアロン型 Windows PC IT
 ### 利用規約・免責事項
 - **ライセンス**: Hub 本体および標準調査は無料、詳細監査の拡張機能は有料ライセンスにより提供されます。二次配布は原則禁止します。詳細は[公式ページ](https://chililikobo.github.io/ohnuki-san-hub.html)をご参照ください。
 - **外部通信**: 収集した資産情報を外部へ送信することはありません。外部通信は Pro ライセンス認証・検証時の Gumroad API 通信のみに限定されます（書き出される `OhnukiSan.exe` は外部通信を行いません）。
+- **Windows の位置情報アクセス履歴について**: `OhnukiSan.exe` が GPS 座標や住所などの物理的な位置情報を取得・送信することはありません。ただし、Windows 11（バージョン 24H2 以降）のプライバシー仕様により、現在接続中の Wi-Fi の状態・電波強度・周波数帯・チャネル等を確認するための Windows 標準 Wi-Fi API（`wlanapi.dll`）の呼び出しが OS 側で位置情報アクセスとして扱われるため、Windows の「設定 ＞ プライバシーとセキュリティ ＞ 位置情報」に `OhnukiSan` のアクセス履歴が記録される場合があります。なお、Windows の位置情報設定がオフの環境でもエラーにならず安全に動作します（保存済み Wi-Fi プロファイルは引き続き取得され、現在接続中の無線詳細のみ省略されます）。
 - **免責事項**: 本ソフトウェアは「現状有姿（As-Is）」で提供され、使用により生じた一切の損害について作者は責任を負いません。
 
 ### 外部ライブラリ（クレジット）
