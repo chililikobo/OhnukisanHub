@@ -22,13 +22,39 @@ Ohnuki-san Hub is the companion management console for the standalone Windows PC
 - **Unlimited Excel-Ready CSV Export**: Export aggregated asset inventory data to UTF-8 (with BOM) CSV files ready for Microsoft Excel with no limits.
 - **Standard (Free) & Detailed (Pro) Audit Modes**: Collect core hardware, OS, storage, network, security, users/groups, software, updates, printers, and paths in Free mode; unlock VPN, Proxy, Routing, Event Logs, Active Directory / Entra ID, Roles/Features, Services, Processes, Scheduled Tasks, and PnP Devices in Pro mode.
 - **One-Shot Protection & Offline Security**: License data (`license.dat`) is encrypted and bound to the host PC with up to a 30-day offline grace period, while `ohnuki-pro.dat` supports configurable expiration limits along with optional post-scan auto-deletion and executable self-deletion.
-- **Native AOT Compiled & Bilingual**: Designed to run standalone with no external dependencies (no .NET runtime required), with automatic English / Japanese localization (`--lang-en` / `--lang-ja`).
+- **Native AOT Compiled & 17-Language Support**: Designed to run standalone with no external dependencies (no .NET runtime required), automatically detecting the OS UI language across 17 languages (`en`, `ja`, `zh-Hans`, `zh-Hant`, `ko`, `de`, `fr`, `es`, `pt-BR`, `it`, `nl`, `pl`, `tr`, `ru`, `vi`, `th`, `id`) and supporting instant switching in the Hub sidebar, HTML reports, or via `--lang <Code>` (backward compatible with `--lang-en` / `--lang-ja`).
 
 ### The 3-Step Fleet Inventory Workflow
 Stop wasting time running slow scripts or manually compiling PC specs into spreadsheets:
 1. **Create Scanner**: Export `OhnukiSan.exe` (and optional `ohnuki-pro.dat`) to a USB drive or ZIP from the **Create Scanner** tab.
 2. **Run on Target PCs**: Double-click `OhnukiSan.exe` on each Windows PC (works 100% offline and generates a self-contained HTML report).
 3. **Aggregate & Export CSV**: Drag and drop the collected HTML reports into **Analytics** to review fleet health and export an Excel-ready CSV ledger!
+
+```mermaid
+flowchart LR
+    Gumroad[("Gumroad API<br/>(Pro License Only)")]
+
+    subgraph AdminPC ["Management PC (Admin)"]
+        Hub["Ohnuki-san Hub<br/>(OhnukiHub.exe)"]
+        CSV["Analytics &<br/>CSV Ledger"]
+        Hub -->|Aggregate| CSV
+    end
+
+    subgraph Media ["Portable Media"]
+        USB["ZIP / USB Drive / Shared Folder<br/>(OhnukiSan.exe + optional ohnuki-pro.dat)"]
+    end
+
+    subgraph TargetPC ["Target Windows PCs (100% Offline)"]
+        Scanner["Ohnuki-san Scanner<br/>(OhnukiSan.exe)"]
+        Report["HTML Report<br/>(Single File)"]
+        Scanner -->|Auto-generate| Report
+    end
+
+    Hub <-->|"Online Auth<br/>(Pro only)"| Gumroad
+    Hub -->|"① Create Scanner"| USB
+    USB -->|"② Run on Target PCs"| Scanner
+    Report -->|"③ Collect & Drag-and-Drop"| Hub
+```
 
 ### Quick Start
 1. Extract the downloaded ZIP archive and run `OhnukiHub.exe`.
@@ -78,13 +104,39 @@ Ohnuki-san Hub（大抜さん Hub）は、スタンドアロン型 Windows PC IT
 - **無制限の Excel 用 CSV 出力**: 集計した資産台帳を UTF-8（BOM付き）の Excel 対応 CSV ファイルとして制限なく出力できます。
 - **標準調査 (Free) ＆ 詳細監査 (Pro)**: Free 版でハードウェア・OS・ストレージ・ネットワーク・セキュリティ・ユーザー/グループ・ソフト一覧・更新・プリンター・システムパスを収集。Pro 版では VPN、プロキシ、ルーティング、イベントログ、Active Directory / Entra ID、Windows機能、サービス、プロセス、スケジュールタスク、PnPデバイスまで詳細監査できます。
 - **ワンショット保護とオフラインセキュリティ**: 管理用 PC のライセンス（`license.dat`）は端末ごとに暗号化して保護され、最大30日間のオフライン利用に対応。現場用の Pro 設定ファイル（`ohnuki-pro.dat`）には有効期限の設定に加え、実行後の自動削除や本体自己削除を指定できます。
-- **Native AOT コンパイル ＆ 日英対応**: 単体動作するように設計されており、.NET ランタイムなどの追加インストールは不要です。OS 言語に応じて日本語 / 英語を自動切替します（`--lang-ja` / `--lang-en` 対応）。
+- **Native AOT コンパイル ＆ 17言語対応**: 単体動作するように設計されており、.NET ランタイムなどの追加インストールは不要です。OS 言語に応じて 17 言語（`en`, `ja`, `zh-Hans`, `zh-Hant`, `ko`, `de`, `fr`, `es`, `pt-BR`, `it`, `nl`, `pl`, `tr`, `ru`, `vi`, `th`, `id`）を自動判定し、Hub サイドバー・HTML レポート内・コマンドライン引数（`--lang <Code>`、旧 `--lang-ja` / `--lang-en` も互換維持）から切り替えられます。
 
 ### 3ステップで完了する PC 資産棚卸しワークフロー
 時間のかかる手作業での PC スペック調査や台帳転記を大幅に効率化できます：
 1. **調査ツールを作る**: 「調査ツール作成」タブから USB メモリや ZIP として `OhnukiSan.exe`（必要に応じて `ohnuki-pro.dat`）を書き出します。
 2. **対象 PC で実行する**: 調査したい Windows PC で `OhnukiSan.exe` をダブルクリックします（完全オフラインで動作し、HTML レポートが生成されます）。
 3. **集計・CSV 出力する**: 回収した HTML レポートを「集計・比較」画面にドラッグ＆ドロップするだけで、状態チェックと Excel 用 CSV 台帳の出力が一瞬で完了します！
+
+```mermaid
+flowchart LR
+    Gumroad[("Gumroad API<br/>(Proライセンス認証時のみ)")]
+
+    subgraph AdminPC ["【親機】管理用 PC"]
+        Hub["大抜さん Hub<br/>(OhnukiHub.exe)"]
+        CSV["集計ダッシュボード<br/>＆ Excel用 CSV出力"]
+        Hub -->|一括集計| CSV
+    end
+
+    subgraph Media ["持ち出し・配布媒体"]
+        USB["ZIP / USBメモリ / 共有フォルダ<br/>(OhnukiSan.exe + 任意で ohnuki-pro.dat)"]
+    end
+
+    subgraph TargetPC ["【現場】調査対象 PC (完全オフライン動作)"]
+        Scanner["大抜さん スキャナー<br/>(OhnukiSan.exe)"]
+        Report["HTML レポート<br/>(単一ファイル)"]
+        Scanner -->|自動生成| Report
+    end
+
+    Hub <-->|"オンライン認証<br/>(Pro利用時のみ)"| Gumroad
+    Hub -->|"① 調査ツール作成"| USB
+    USB -->|"② 対象PCで実行"| Scanner
+    Report -->|"③ レポート回収・読込"| Hub
+```
 
 ### 使い方
 1. ダウンロードした ZIP ファイルを解凍し、`OhnukiHub.exe` を起動します。
