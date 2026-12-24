@@ -21,7 +21,7 @@ Ohnuki-san Hub is the companion management console for the standalone Windows PC
 - **Multi-PC Analytics Dashboard**: Load Free and Pro HTML reports via folder selection or drag-and-drop. Inspect 5 clickable KPI cards, 4 cross-filtering donut charts (Manufacturer, OS, OS Version/Build, Chassis), quick filter pills, a 1-click **Compare: All Files** / **Ledger: Latest / PC** mode toggle, and a categorized property inspector.
 - **Unlimited Excel-Ready CSV Export**: Export aggregated asset inventory data to UTF-8 (with BOM) CSV files ready for Microsoft Excel with no limits.
 - **Standard (Free) & Detailed (Pro) Audit Modes**: Collect core hardware, OS, storage, network, security, users/groups, software, updates, printers, and paths in Free mode; unlock VPN, Proxy, Routing, Event Logs, Active Directory / Entra ID, Roles/Features, Services, Processes, Scheduled Tasks, and PnP Devices in Pro mode.
-- **One-Shot Protection & Offline Security**: License data (`license.dat`) is encrypted and bound to the host PC with up to a 30-day offline grace period, while `ohnuki-pro.dat` supports configurable expiration limits along with optional post-scan auto-deletion and executable self-deletion.
+- **One-Shot Protection & Offline Security**: License data (`license.dat`) is encrypted and bound to the host PC with up to a 30-day offline grace period, while `ohnuki-pro.dat` supports configurable expiration limits along with optional post-scan auto-deletion.
 - **Native AOT Compiled & 17-Language Support**: Designed to run standalone with no external dependencies (no .NET runtime required), automatically detecting the OS UI language across 17 languages (`en`, `ja`, `zh-Hans`, `zh-Hant`, `ko`, `de`, `fr`, `es`, `pt-BR`, `it`, `nl`, `pl`, `tr`, `ru`, `vi`, `th`, `id`) and supporting instant switching in the Hub sidebar, HTML reports, or via `--lang <Code>` (backward compatible with `--lang-en` / `--lang-ja`).
 
 ### The 3-Step Fleet Inventory Workflow
@@ -103,7 +103,7 @@ Ohnuki-san Hub（大抜さん Hub）は、スタンドアロン型 Windows PC IT
 - **複数台レポートの集計・比較ダッシュボード**: Free 版・Pro 版混在の HTML レポートをフォルダ選択またはドラッグ＆ドロップで一括読み込み。クリックで絞り込める5つの KPI カード、4種のクロスフィルタ対応ドーナツチャート（メーカー / OS / OSバージョン / シャーシ種別）、クイックフィルタ、1クリックの **「比較: 全ファイル / 台帳: 各PC最新のみ」モード切替**、詳細プロパティインスペクタを備えています。
 - **無制限の Excel 用 CSV 出力**: 集計した資産台帳を UTF-8（BOM付き）の Excel 対応 CSV ファイルとして制限なく出力できます。
 - **標準調査 (Free) ＆ 詳細監査 (Pro)**: Free 版でハードウェア・OS・ストレージ・ネットワーク・セキュリティ・ユーザー/グループ・ソフト一覧・更新・プリンター・システムパスを収集。Pro 版では VPN、プロキシ、ルーティング、イベントログ、Active Directory / Entra ID、Windows機能、サービス、プロセス、スケジュールタスク、PnPデバイスまで詳細監査できます。
-- **ワンショット保護とオフラインセキュリティ**: 管理用 PC のライセンス（`license.dat`）は端末ごとに暗号化して保護され、最大30日間のオフライン利用に対応。現場用の Pro 設定ファイル（`ohnuki-pro.dat`）には有効期限の設定に加え、実行後の自動削除や本体自己削除を指定できます。
+- **ワンショット保護とオフラインセキュリティ**: 管理用 PC のライセンス（`license.dat`）は端末ごとに暗号化して保護され、最大30日間のオフライン利用に対応。現場用の Pro 設定ファイル（`ohnuki-pro.dat`）には有効期限の設定に加え、実行後の自動削除を指定できます。
 - **Native AOT コンパイル ＆ 17言語対応**: 単体動作するように設計されており、.NET ランタイムなどの追加インストールは不要です。OS 言語に応じて 17 言語（`en`, `ja`, `zh-Hans`, `zh-Hant`, `ko`, `de`, `fr`, `es`, `pt-BR`, `it`, `nl`, `pl`, `tr`, `ru`, `vi`, `th`, `id`）を自動判定し、Hub サイドバー・HTML レポート内・コマンドライン引数（`--lang <Code>`、旧 `--lang-ja` / `--lang-en` も互換維持）から切り替えられます。
 
 ### 3ステップで完了する PC 資産棚卸しワークフロー
